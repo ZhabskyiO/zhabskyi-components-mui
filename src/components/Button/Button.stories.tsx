@@ -6,7 +6,7 @@ const meta = {
   component: Button,
   argTypes: {
     variant: { control: "select", options: ["contained", "outlined", "text"] },
-    color: { control: "select", options: ["primary", "secondary", "error", "info", "success", "warning"] },
+    tone: { control: "select", options: ["primary", "secondary", "danger"] },
     size: { control: "select", options: ["small", "medium", "large"] },
     disabled: { control: "boolean" },
     onClick: { action: "clicked" }
@@ -19,46 +19,38 @@ type Story = StoryObj<typeof meta>;
 export const Primary: Story = {
   args: {
     variant: "contained",
-    color: "primary",
-    children: "Primary Button"
+    tone: "primary",
+    label: "Primary Button"
   }
 };
 
 export const Secondary: Story = {
   args: {
     variant: "contained",
-    color: "secondary",
-    children: "Secondary Button"
+    tone: "secondary",
+    label: "Secondary Button"
   }
 };
 
-export const Info: Story = {
+export const Danger: Story = {
   args: {
     variant: "contained",
-    color: "info",
-    children: "Info Button"
-  }
-};
-
-export const Error: Story = {
-  args: {
-    variant: "contained",
-    color: "error",
-    children: "Error Button"
+    tone: "danger",
+    label: "Danger Button"
   }
 };
 
 export const Outlined: Story = {
   args: {
     variant: "outlined",
-    color: "primary",
-    children: "Outlined Button"
+    tone: "primary",
+    label: "Outlined Button"
   }
 };
 
 export const Disabled: Story = {
   args: {
     disabled: true,
-    children: "Disabled Button"
+    label: "Disabled Button"
   }
 };
